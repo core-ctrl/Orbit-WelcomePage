@@ -15,7 +15,7 @@ export const SITE_META = {
   heroEyebrow: "ORBIT — SOFTWARE YOU RUN YOURSELF",
   // TODO_CONFIRM: Confirm hero lead paragraph wording.
   heroLead:
-    "Orbit builds independent products for film discovery, observability, human-gated mail, and local cloud deployment — useful software designed to keep people in control.",
+    "Orbit builds standalone products for film discovery, observability, human-gated mail, and local cloud deployment — useful software designed to keep people in control.",
   // TODO_CONFIRM: Confirm exact short description for metadata and footer colophon.
   tagline:
     "Independent software products built to be useful, understandable, and human-controlled.",

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s — Orbit",
   },
   description:
-    "Orbit builds independent products for film discovery, observability, human-gated mail, and local cloud deployment, with people in control.",
+    "Orbit builds standalone products for film discovery, observability, human-gated mail, and local cloud deployment, with people in control.",
 };
 
 export default function RootLayout({

@@ -72,7 +72,7 @@ export default function SiteFooter() {
           {/* Col 3: Legal */}
           <div className="p-6 sm:p-8 md:col-span-4">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--fg-40)]">
-              Legal &amp; Governance (Drafts)
+              Legal &amp; Site Policies
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-2.5">
               {FOOTER_LEGAL.map((item) => (

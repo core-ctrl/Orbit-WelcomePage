@@ -27,9 +27,9 @@ export default function HomeJourney() {
   const desktopWidth = useTransform(progress, [0, 1], ["42%", "94%"]);
   const desktopHeight = useTransform(progress, [0, 1], ["78%", "91%"]);
   const mobileLeft = useTransform(progress, [0, 1], ["10%", "3%"]);
-  const mobileTop = useTransform(progress, [0, 1], ["58%", "4.5%"]);
+  const mobileTop = useTransform(progress, [0, 1], ["62%", "4.5%"]);
   const mobileWidth = useTransform(progress, [0, 1], ["80%", "94%"]);
-  const mobileHeight = useTransform(progress, [0, 1], ["34%", "91%"]);
+  const mobileHeight = useTransform(progress, [0, 1], ["32%", "91%"]);
   const desktopRotate = useTransform(progress, [0, .16, .36, .58, .78, 1], [0, -7, 8, -5, 3, 0]);
   const mobileRotate = useTransform(progress, [0, .16, .36, .58, .78, 1], [0, -3, 7, -5, 2, 0]);
   const heroOpacity = useTransform(progress, [0, .18, .34], [1, 1, 0]);
@@ -75,7 +75,7 @@ export default function HomeJourney() {
         <p className="eyebrow">SOFTWARE YOU RUN YOURSELF</p>
         <Wordmark className="hero-wordmark" />
         <h1>Connect <span className="noise-word">noise</span><br/>to <em className="font-script cause-accent">cause.</em></h1>
-        <p className="hero-description">Orbit builds independent products for film discovery, observability, human-gated mail and local cloud deployment. Each stands on its own, with people in control.</p>
+        <p className="hero-description">Orbit builds standalone products for film discovery, observability, human-gated mail and local cloud deployment. Each stands on its own, with people in control.</p>
         <div className="hero-actions"><a className="button-light" href="#products">Explore products ↓</a><a className="button-outline" href="#what-is-orbit">What is Orbit?</a></div>
         <a className="live-link" href="https://rushes.theorbit.in" target="_blank" rel="noopener noreferrer"><span className="status-dot live"/>Live now: Rushes <span aria-hidden="true">↗</span></a>
       </motion.div>

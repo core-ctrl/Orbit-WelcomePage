@@ -61,7 +61,7 @@ export default function SiteNav() {
   }
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
+    <header className="orbit-header pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
       <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-3">
         {/* Orbit wordmark */}
         <Link
@@ -129,12 +129,12 @@ export default function SiteNav() {
               <button
                 type="button"
                 aria-label="Open navigation menu"
-                className="notch-sm inline-flex h-10 w-10 items-center justify-center border border-[var(--line-16)] bg-[var(--ink)] text-[var(--paper)] transition-colors hover:border-[var(--signal)]"
+                className="notch-sm inline-flex h-11 w-11 items-center justify-center border border-[var(--line-16)] bg-[var(--ink)] text-[var(--paper)] transition-colors hover:border-[var(--signal)]"
               >
                 <Glyph name="menu" />
               </button>
             </DialogTrigger>
-            <DialogContent className="max-w-sm border-[var(--line-16)] bg-[var(--ink)] p-6">
+            <DialogContent className="site-nav-dialog max-w-sm border-[var(--line-16)] bg-[var(--ink)] p-6">
               <DialogTitle className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--fg-40)]">
                 Navigation
               </DialogTitle>

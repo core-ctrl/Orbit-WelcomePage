@@ -20,7 +20,7 @@ export async function generateMetadata({
   }
   return {
     title: doc.title,
-    description: `${doc.subtitle} (Draft template — not legal advice.)`,
+    description: doc.subtitle,
     alternates: { canonical: `/legal/${doc.slug}` },
   };
 }
@@ -45,14 +45,13 @@ export default async function LegalDocumentPage({
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div className="border-x border-[var(--line-08)] px-4 py-8 sm:px-8">
           <div className="legal-masthead">
-            <div><p className="font-mono text-xs uppercase tracking-[.16em]">ORBIT / LEGAL</p><h1 className="font-display text-5xl font-extrabold tracking-[-.05em] sm:text-7xl">{doc.title}</h1><p>{doc.subtitle}</p></div>
-            <div className="legal-seal" aria-hidden="true"><span>DRAFT</span><i>O</i><small>REVIEW BEFORE USE</small></div>
+            <div><p className="font-mono text-xs uppercase tracking-[.16em]">THE ORBIT / LEGAL CENTER</p><h1 className="font-display text-5xl font-extrabold tracking-[-.05em] sm:text-7xl">{doc.title}</h1><p>{doc.subtitle}</p></div>
+            <div className="legal-seal" aria-label="The Orbit legal center"><span>THE ORBIT</span><i>O</i><small>THEORBIT.IN</small></div>
           </div>
-          {/* Mandatory Draft Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[var(--ink)] bg-[var(--paper)] px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--ink)] bg-[var(--paper)] px-4 py-3">
             <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em]">
               <span className="h-2.5 w-2.5 bg-[var(--signal)]" aria-hidden="true" />
-              <span>DRAFT — NOT LEGAL ADVICE</span>
+              <span>{doc.scope}</span>
             </div>
             <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-64)]">
               Last updated: {doc.lastUpdated}
@@ -63,7 +62,7 @@ export default async function LegalDocumentPage({
             {/* Section Anchor Nav */}
             <aside className="lg:col-span-4">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--fg-40)]">
-                LEGAL SCAFFOLD / SECTIONS
+                ON THIS PAGE
               </p>
               <ul className="mt-4 space-y-2 border-t border-[var(--line-08)] pt-4">
                 {doc.sections.map((section) => (
@@ -80,7 +79,7 @@ export default async function LegalDocumentPage({
 
               <div className="mt-8 border-t border-[var(--line-08)] pt-4">
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--fg-40)]">
-                  OTHER DOCUMENTS
+                  RELATED POLICIES
                 </p>
                 <ul className="mt-3 space-y-1.5">
                   {LEGAL_DOCUMENTS.map((other) => (
@@ -127,16 +126,9 @@ export default async function LegalDocumentPage({
                 ))}
               </div>
 
-              <p className="mt-8 border border-[var(--line-16)] p-4 font-mono text-xs text-[var(--ink)]">
-                Bracketed <code>[CONFIRM]</code> fields must be reviewed and
-                finalized before publishing as binding legal terms. Contact:{" "}
-                <a
-                  href={`mailto:${SITE_META.email}`}
-                  className="underline underline-offset-4"
-                >
-                  {SITE_META.email}
-                </a>
-                .
+              <p className="mt-8 border border-[var(--line-16)] p-4 text-sm leading-relaxed text-[var(--fg-64)]">
+                Orbit owns and develops the standalone products described here. Product-specific service rules and notices supplement these company policies where needed. For legal or privacy enquiries, contact{" "}
+                <a href={`mailto:${SITE_META.email}`} className="text-[var(--ink)] underline underline-offset-4">{SITE_META.email}</a>.
               </p>
             </article>
           </div>

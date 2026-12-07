@@ -51,7 +51,7 @@ function drawDottedGlobe(canvas: HTMLCanvasElement, rotationDegrees: number, til
   const bounds = canvas.getBoundingClientRect();
   const width = bounds.width;
   if (width < 1) return;
-  const ratio = Math.min(window.devicePixelRatio || 1, 3);
+  const ratio = Math.min(window.devicePixelRatio || 1, width < 600 ? 2 : 3);
   const pixelSize = Math.round(width * ratio);
   if (canvas.width !== pixelSize || canvas.height !== pixelSize) {
     canvas.width = pixelSize;
@@ -243,7 +243,7 @@ function WhereItRuns() {
     };
   }, [reduced]);
   const handleGlobePointerDown = (event: React.PointerEvent<HTMLCanvasElement>) => {
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    if ((event.pointerType === "mouse" && event.button !== 0) || pointerDrag.current) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     pointerDrag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
   };
@@ -272,7 +272,7 @@ function WhereItRuns() {
   return <section ref={sectionRef} className="content-section map-section" aria-labelledby="where-it-runs-title">
     <div className="section-heading"><p className="eyebrow">YOUR ENVIRONMENTS</p><h2 id="where-it-runs-title">Where it runs</h2><p>Orbit Cloud is designed around hardware you choose to operate.</p></div>
     <div className="world-plate globe-stage">
-      <canvas ref={canvasRef} className="globe-canvas" role="img" aria-label="Interactive three-dimensional dotted globe. Drag with your mouse to spin and tilt the Earth." onPointerDown={handleGlobePointerDown} onPointerMove={handleGlobePointerMove} onPointerUp={handleGlobePointerUp} onPointerCancel={handleGlobePointerUp} />
+      <canvas ref={canvasRef} className="globe-canvas" role="img" aria-label="Interactive three-dimensional dotted globe. Drag with a mouse or touch to spin and tilt the Earth." onPointerDown={handleGlobePointerDown} onPointerMove={handleGlobePointerMove} onPointerUp={handleGlobePointerUp} onPointerCancel={handleGlobePointerUp} />
       <motion.div className="globe-environments" aria-label="Example operating environments" style={{ rotate: reduced ? 0 : environmentRotation }}>
         <motion.div className="globe-environment globe-vps" style={{ opacity: reduced ? 1 : vpsOpacity, y: reduced ? 0 : vpsY, rotate: reduced ? 0 : environmentCounterRotation }}><EnvironmentSymbol kind="vps"/><span>VPS</span></motion.div>
         <motion.div className="globe-environment globe-server" style={{ opacity: reduced ? 1 : serverOpacity, y: reduced ? 0 : serverY, rotate: reduced ? 0 : environmentCounterRotation }}><EnvironmentSymbol kind="server"/><span>SERVER</span></motion.div>

@@ -5,7 +5,7 @@ export const PRODUCTS = [
     status: "Live",
     oneLiner: "A movie social platform — live on the web.",
     description: "A movie social platform for discovering and sharing what to watch.",
-    honestNote: "Rushes is an independent product from Orbit.",
+    honestNote: "Rushes is a standalone product built and owned by Orbit.",
     howItWorks: [],
     capabilities: [],
     url: "https://rushes.theorbit.in",
