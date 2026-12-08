@@ -54,20 +54,20 @@ export default function HomeJourney() {
   };
   return <section ref={journeyRef} id="what-is-orbit" className={`journey-scroll ${reduced ? "journey-reduced" : ""}`} aria-label="Orbit introduction and roadmap">
     <svg className="hero-filter-definitions" aria-hidden="true" focusable="false">
-      <filter id="orbit-signal-grain" x="-18%" y="-24%" width="136%" height="148%" colorInterpolationFilters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency=".018 .09" numOctaves="3" seed="17" result="signalCloud">
-          <animate attributeName="seed" values="17;23;31;41;53;61;17" dur="1.6s" repeatCount="indefinite" />
+      <filter id="orbit-white-smoke" x="-18%" y="-24%" width="136%" height="148%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".009 .034" numOctaves="3" seed="17" result="smokeField">
+          <animate attributeName="baseFrequency" values=".009 .034;.013 .045;.009 .034" dur="8s" repeatCount="indefinite" />
         </feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="signalCloud" scale="5" xChannelSelector="R" yChannelSelector="G" result="warpedSignal" />
-        <feGaussianBlur in="warpedSignal" stdDeviation="2.8" result="softSmoke" />
-        <feColorMatrix in="signalCloud" type="saturate" values="0" result="monochromeCloud" />
-        <feComponentTransfer in="monochromeCloud" result="cloudTexture"><feFuncA type="table" tableValues="0 .52" /></feComponentTransfer>
+        <feDisplacementMap in="SourceGraphic" in2="smokeField" scale="4" xChannelSelector="R" yChannelSelector="G" result="softLetter" />
+        <feGaussianBlur in="softLetter" stdDeviation=".55" result="smokeEdge" />
+        <feColorMatrix in="smokeField" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .333 .333 .333 0 0" result="whiteCloud" />
+        <feGaussianBlur in="whiteCloud" stdDeviation="1.8" result="softCloud" />
+        <feComponentTransfer in="softCloud" result="cloudTexture"><feFuncA type="table" tableValues="0 .12 .32 .62 .78" /></feComponentTransfer>
         <feComposite in="cloudTexture" in2="SourceAlpha" operator="in" result="cloudInsideLetters" />
-        <feFlood floodColor="#6FA8FF" floodOpacity=".32" result="coolHaze" />
-        <feComposite in="coolHaze" in2="softSmoke" operator="in" result="tintedSmoke" />
-        <feBlend in="SourceGraphic" in2="tintedSmoke" mode="screen" result="signalWithHaze" />
-        <feBlend in="signalWithHaze" in2="softSmoke" mode="screen" result="fuzzySignal" />
-        <feBlend in="fuzzySignal" in2="cloudInsideLetters" mode="multiply" />
+        <feMerge>
+          <feMergeNode in="smokeEdge" />
+          <feMergeNode in="cloudInsideLetters" />
+        </feMerge>
       </filter>
     </svg>
     <div className="journey-pin">
